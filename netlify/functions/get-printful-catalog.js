@@ -17,7 +17,7 @@ exports.handler = async (event) => {
 
   try {
     const response = await fetch(
-      "https://api.printful.com/products?limit=100",
+      "https://api.printful.com/v2/catalog-products?limit=100andoffset=0",
       {
         method: "GET",
         headers: {
@@ -39,8 +39,8 @@ exports.handler = async (event) => {
       };
     }
 
-    const products = Array.isArray(data.result)
-      ? data.result
+    const products = Array.isArray(data.data)
+      ? data.data
       : [];
 
     return {
