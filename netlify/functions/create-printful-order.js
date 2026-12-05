@@ -8,7 +8,7 @@ exports.handler = async (event) => {
     };
   }
 
-  const token = process.env.PRINTFUL_API_KEY;
+  const token = process.env.PRINTFUL_API_TOKEN;
 
   if (!token) {
     return {
