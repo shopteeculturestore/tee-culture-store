@@ -49,13 +49,16 @@ exports.handler = async (event) => {
         success: true,
         total: products.length,
         products: products.map(product => ({
-          id: product.id,
-          type: product.type,
-          brand: product.brand,
-          model: product.model,
-          image: product.image,
-          variant_count: product.variant_count
-        }))
+  id: product.id,
+  type: product.type,
+  type_name: product.type_name,
+  title: product.title,
+  brand: product.brand,
+  model: product.model,
+  image: product.image,
+  variant_count: product.variant_count,
+  is_discontinued: product.is_discontinued
+}))
       })
     };
   } catch (error) {
