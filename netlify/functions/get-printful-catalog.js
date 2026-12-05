@@ -17,7 +17,7 @@ exports.handler = async (event) => {
 
   try {
     const response = await fetch(
-      "https://api.printful.com/v2/catalog-products?limit=100andoffset=0",
+      "https://api.printful.com/v2/catalog-products?limit=100andoffset=0&types=T-Shirt&techniques=dtg",
       {
         method: "GET",
         headers: {
@@ -51,8 +51,8 @@ exports.handler = async (event) => {
         products: products.map(product => ({
   id: product.id,
   type: product.type,
-  type_name: product.type_name,
-  title: product.title,
+ 
+  title: product.name,
   brand: product.brand,
   model: product.model,
   image: product.image,
