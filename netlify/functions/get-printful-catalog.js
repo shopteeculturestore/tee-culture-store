@@ -51,8 +51,9 @@ exports.handler = async (event) => {
         products: products.map(product => ({
   id: product.id,
   type: product.type,
+  type_name: product.type_name,
  
-  title: product.name,
+  title: product.title,
   brand: product.brand,
   model: product.model,
   image: product.image,
