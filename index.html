@@ -236,5 +236,25 @@ document.getElementById('customForm').addEventListener('submit',(e)=>{
   window.location.href='mailto:shop.teeculturestore@gmail.com?subject='+subject+'&body='+body;
 });
 </script>
-</body>
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.get("checkout") === "success") {
+    const notice = document.createElement("div");
+
+    notice.style.cssText =
+      "max-width:700px;margin:30px auto;padding:30px;text-align:center;background:#f6e7e7;color:#493b35;border-radius:12px;font-family:Arial,sans-serif;";
+
+    notice.innerHTML = `
+      <h2>Thank You for Your Order!</h2>
+      <p>Your Tee Culture order was submitted successfully.</p>
+      <p>We appreciate your support!</p>
+      <a href="/" style="color:#493b35;font-weight:bold;">Continue Shopping</a>
+    `;
+
+    document.body.prepend(notice);
+  }
+})();
+</script></body>
 </html>
